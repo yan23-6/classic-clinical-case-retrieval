@@ -1,0 +1,6 @@
+{"name":"formula_case","args":["--formula","桑菊饮","--top-k","5"],"expect_case_id":"classic-clinical-thinking-ch01-case01"}
+{"name":"chapter_count","args":["--chapter","口臭","--top-k","10"],"expect_result_count":3}
+{"name":"herb_case","args":["--herb","吴茱萸","--chapter","不孕症","--top-k","5"],"expect_case_id":"classic-clinical-thinking-ch46-case01"}
+{"name":"age_unit_filter","args":["--chapter","感冒","--age","8","--age-unit","个月","--top-k","5"],"expect_case_id":"classic-clinical-thinking-ch01-case02"}
+{"name":"discussion_answer_hidden","args":["--mode","discussions","--text","玉女煎","--top-k","5"],"expect_no_answer":true}
+{"name":"discussion_answer_visible","args":["--mode","discussions","--text","玉女煎","--include-answer","--top-k","5"],"expect_answer":true}

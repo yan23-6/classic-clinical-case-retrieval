@@ -1,0 +1,6 @@
+interface:
+  display_name: "经典临证案例检索"
+  short_description: "检索已复核的经典临证案例与教学讨论"
+  default_prompt: "Use $classic-clinical-case-retrieval to find verified historical cases relevant to my query and show their source pages."
+policy:
+  allow_implicit_invocation: true

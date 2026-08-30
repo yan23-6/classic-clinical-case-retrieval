@@ -1,0 +1,129 @@
+{
+  "status": "built",
+  "built_at": "2026-08-30T19:41:35+08:00",
+  "schema_version": "1.0",
+  "database": "medical-case-skill/data/index/cases.sqlite",
+  "database_sha256": "6079e60d989674031fd7f4e5357f71caa9da91d794afac9991b354bb8f2b549b",
+  "source_pdf_sha256": "1edda4023e77daf86dcdb5f4d7b637588005b21568744647a38d79880540d836",
+  "source_policy": "confirmed_case_and_discussion_jsonl_only",
+  "fts_tokenizer": "trigram",
+  "counts": {
+    "chapters": 54,
+    "cases": 391,
+    "discussions": 619
+  },
+  "source_files": [
+    {
+      "batch_id": "B01",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B01/cases.normalized.jsonl",
+      "sha256": "6c0031b66ee8f5131f1e14f184dc61f6355712fb47549901ca96b87062af3799",
+      "records": 42
+    },
+    {
+      "batch_id": "B01",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B01/discussions.reviewed.jsonl",
+      "sha256": "1daa89d5a78f4604fad60cbbb5b7a4a9d64acdb8f568480b9d721c7a97177f1c",
+      "records": 82
+    },
+    {
+      "batch_id": "B02",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B02/cases.normalized.jsonl",
+      "sha256": "04c8cb0ed550b3bad7cc36cf5004bc7fbef27c3c20794d32d986a2582e6c3931",
+      "records": 64
+    },
+    {
+      "batch_id": "B02",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B02/discussions.reviewed.jsonl",
+      "sha256": "a1d5be4c68629e2b474a6157701c2fd9bde33b745104d8c9726e065e222e1a00",
+      "records": 122
+    },
+    {
+      "batch_id": "B03",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B03/cases.normalized.jsonl",
+      "sha256": "f331fea1709b31d6bfea91e00fb58624db5e120e7f6bcb50a715ee0ba5c40ad7",
+      "records": 57
+    },
+    {
+      "batch_id": "B03",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B03/discussions.reviewed.jsonl",
+      "sha256": "5ab6db7e838f603ed118344c8317dbdb3aaa284dcd43e4dee6c5cb054f45560f",
+      "records": 95
+    },
+    {
+      "batch_id": "B04",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B04/cases.normalized.jsonl",
+      "sha256": "b019921444ec67f646ac0bafbef2a811756b1967395f1a5b9d75952b64b9aced",
+      "records": 68
+    },
+    {
+      "batch_id": "B04",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B04/discussions.reviewed.jsonl",
+      "sha256": "489bc4aacff11041887038b807458855d97f0d85ab5504993a765dcc72dc1553",
+      "records": 100
+    },
+    {
+      "batch_id": "B05",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B05/cases.normalized.jsonl",
+      "sha256": "ce1ebb2f05dfd9b19e07221b88eea19bd6655d2c1d21c4e1ceb4a020486b9e8f",
+      "records": 53
+    },
+    {
+      "batch_id": "B05",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B05/discussions.reviewed.jsonl",
+      "sha256": "ee1e3a702226ba8199a568e385d424a72031eb13f5f5e8cdacef6791fc68123a",
+      "records": 71
+    },
+    {
+      "batch_id": "B06",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B06/cases.normalized.jsonl",
+      "sha256": "4b956a92ec1fa933ad0ff1b28d131fcf2e85517024796da386ac5fe5fb955f8b",
+      "records": 42
+    },
+    {
+      "batch_id": "B06",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B06/discussions.reviewed.jsonl",
+      "sha256": "68e1f3d16bf8db2d530dc7b32b1529c363ae50de644715578a41b15be510206f",
+      "records": 56
+    },
+    {
+      "batch_id": "B07",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B07/cases.normalized.jsonl",
+      "sha256": "d2961d1e3ac27c8c0839e5f3457d727198f7cf8edbf97953570431e4bffe95c2",
+      "records": 36
+    },
+    {
+      "batch_id": "B07",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B07/discussions.reviewed.jsonl",
+      "sha256": "d33c836d82a13164d476269eb9341784bb35d6fef1e88b11f75755b2c1d889cb",
+      "records": 48
+    },
+    {
+      "batch_id": "B08",
+      "kind": "cases",
+      "path": "distillation/normalized/batches/B08/cases.normalized.jsonl",
+      "sha256": "1742a802304a3b61b45bef4b4c67c2b108bfaf17e027444560b6db0a4d37f8a6",
+      "records": 29
+    },
+    {
+      "batch_id": "B08",
+      "kind": "discussions",
+      "path": "distillation/normalized/batches/B08/discussions.reviewed.jsonl",
+      "sha256": "b36b55c522e6a2454d82fd9bea45d11c37d1ce19b4321f9e9dc5160722ca582d",
+      "records": 45
+    }
+  ]
+}
