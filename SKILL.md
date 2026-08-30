@@ -5,12 +5,14 @@ description: Search the verified cases and teaching discussions from 《经典�
 
 # 经典临证案例检索
 
-Use the bundled SQLite index through `scripts/search_cases.py`; do not load the whole JSONL corpus into context or treat the index as a fact source.
+This package is self-contained. Query only the bundled SQLite index with `scripts/search_cases.py`. The only data file is `data/index/cases.sqlite`.
+
+Stay inside this skill directory. If the index is missing, stop; do not search other folders or try to reconstruct the data.
 
 ## Workflow
 
 1. Identify whether the request is for cases or teaching discussions.
-2. Run the search script with explicit structured fields when available. Use `--text` only for unstructured wording.
+2. Run the search script from this skill directory with explicit structured fields when available. Use `--text` only for unstructured wording.
 3. Present a small number of results with case ID, chapter, source pages, matched fields, and relevant source excerpts.
 4. Clearly label normalized matches and full-text matches. Never describe them as verbatim source statements.
 5. If results are insufficient, say that this book does not provide enough evidence. Do not invent a syndrome, missing dose, formula component, or answer.

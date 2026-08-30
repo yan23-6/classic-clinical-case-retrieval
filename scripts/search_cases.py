@@ -39,8 +39,28 @@ def snippets(source: str, terms: list[str], limit: int = 3, radius: int = 55) ->
     return found
 
 
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+MISSING_INDEX_MESSAGE = (
+    "This skill is self-contained. The only data file is data/index/cases.sqlite "
+    "inside this skill directory. Do not search other folders or reconstruct the data."
+)
+
+
 def database_path() -> Path:
-    return Path(__file__).resolve().parents[1] / "data" / "index" / "cases.sqlite"
+    return SKILL_ROOT / "data" / "index" / "cases.sqlite"
+
+
+def resolve_bundled_database(path: Path) -> Path:
+    skill_root = SKILL_ROOT.resolve()
+    resolved = path.expanduser().resolve()
+    try:
+        resolved.relative_to(skill_root)
+    except ValueError:
+        raise SystemExit(
+            "Refusing to open a database outside this skill directory. "
+            + MISSING_INDEX_MESSAGE
+        )
+    return resolved
 
 
 def term_map(connection: sqlite3.Connection, case_id: str) -> dict[str, list[str]]:
@@ -112,10 +132,10 @@ def search_cases(connection: sqlite3.Connection, args: argparse.Namespace) -> di
             continue
         if not structured_categories and requested["text"] and category_hits.get("text", 0) == 0:
             continue
-        pdf_pages = json.loads(row["pdf_pages_json"])
+        source_pages = json.loads(row["source_pages_json"])
         result = {
             "case_id": case_id, "chapter": {"number": row["chapter_number"], "title": row["chapter_title"]},
-            "source": {"pdf_pages": pdf_pages, "printed_pages": [row["printed_start_page"], row["printed_end_page"]]},
+            "source": {"pages": source_pages, "printed_pages": [row["printed_start_page"], row["printed_end_page"]]},
             "patient_filter_fields": {"sex": row["sex"], "age_value": row["age_value"], "age_unit": row["age_unit"]},
             "syndrome_original": row["syndrome_original"], "formula_original": row["formula_original"],
             "score": round(score, 3), "matched_evidence": matched, "unmatched_query_terms": missing,
@@ -174,8 +194,9 @@ def main() -> None:
     parser.add_argument("--include-snippets", action="store_true")
     parser.add_argument("--include-answer", action="store_true")
     args = parser.parse_args()
+    args.database = resolve_bundled_database(args.database)
     if not args.database.exists():
-        raise SystemExit(f"Index not found: {args.database}")
+        raise SystemExit(f"Index not found: {args.database}\n{MISSING_INDEX_MESSAGE}")
     if not 1 <= args.top_k <= 50:
         raise SystemExit("--top-k must be between 1 and 50")
     connection = sqlite3.connect(f"file:{args.database.resolve().as_posix()}?mode=ro", uri=True)

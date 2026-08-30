@@ -1,5 +1,5 @@
 # 数据版本
 
-运行时版本与输入哈希见 `../data/build-manifest.json`。索引必须能从确认后的B01—B08规范JSONL完全重建。
+运行时版本见 `data/build-manifest.json` 与 `data/index/cases.sqlite`。查询只使用这份随仓库分发的索引。
 
-纠错顺序：原页复核记录或规范JSONL → 重建SQLite → 重新运行检索验收。禁止直接修改SQLite来掩盖上游错误。
+本仓库不包含重建材料。索引缺失或损坏时，应重新克隆或复制本 Skill，而不是在本机其他目录查找数据。
